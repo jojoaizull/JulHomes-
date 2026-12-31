@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JulHomes — Find your next stay anywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand" id="brandLogo" aria-label="JulHomes Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#E04F3E" />
+          <path d="M9 17.5L18 9.8L27 17.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 16.5V25.5C12 26.0523 12.4477 26.5 13 26.5H23C23.5523 26.5 24 26.0523 24 25.5V16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16.2 26.5V21.5C16.2 20.6716 16.8716 20 17.7 20H18.3C19.1284 20 19.8 20.6716 19.8 21.5V26.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">JulHomes</span>
+      </a>
+
+      <!-- Floating Pill Search Bar -->
+      <div class="search-shell" id="searchShell">
+        <div class="search-bar" role="search">
+          <button type="button" class="search-seg search-where" id="segWhere" data-popover="where">
+            <span class="seg-label">Where</span>
+            <input type="text" id="searchWhereInput" class="seg-input" placeholder="Search destinations" autocomplete="off" />
+          </button>
+          <span class="seg-divider"></span>
+          <button type="button" class="search-seg search-date" id="segCheckIn" data-popover="dates">
+            <span class="seg-label">Check in</span>
+            <span class="seg-value" id="checkInDisplay">Add dates</span>
+          </button>
+          <span class="seg-divider"></span>
+          <button type="button" class="search-seg search-date" id="segCheckOut" data-popover="dates">
+            <span class="seg-label">Check out</span>
+            <span class="seg-value" id="checkOutDisplay">Add dates</span>
+          </button>
+          <span class="seg-divider"></span>
+          <button type="button" class="search-seg search-guests" id="segGuests" data-popover="guests">
+            <div class="seg-text-wrap">
+              <span class="seg-label">Who</span>
+              <span class="seg-value" id="guestsDisplay">Add guests</span>
+            </div>
+            <span class="search-submit" id="searchSubmitBtn" role="button" tabindex="0" aria-label="Search stays">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Popover: Destinations -->
+        <div class="search-popover popover-where" id="popoverWhere" hidden>
+          <div class="popover-section-title">Suggested destinations</div>
+          <div class="destination-suggestions" id="destinationSuggestions"></div>
+        </div>
+
+        <!-- Popover: Date Range Picker -->
+        <div class="search-popover popover-dates" id="popoverDates" hidden>
+          <div class="dates-header">
+            <div>
+              <h3 class="dates-title" id="datesPopoverTitle">Select check-in date</h3>
+              <p class="dates-subtitle" id="datesPopoverSub">Rent for as few as 1 night or as long as you like — 7+ nights save 10%</p>
+            </div>
+            <button type="button" class="link-btn" id="clearDatesBtn">Clear dates</button>
+          </div>
+          <div class="duration-presets" id="durationPresets">
+            <button type="button" class="preset-chip" data-nights="2">2 nights</button>
+            <button type="button" class="preset-chip" data-nights="3">Weekend · 3</button>
+            <button type="button" class="preset-chip" data-nights="5">5 nights</button>
+            <button type="button" class="preset-chip" data-nights="7">1 week · 10% off</button>
+            <button type="button" class="preset-chip" data-nights="14">2 weeks</button>
+            <button type="button" class="preset-chip" data-nights="30">1 month · 18% off</button>
+          </div>
+          <div class="calendar-dual" id="searchCalendar"></div>
+        </div>
+
+        <!-- Popover: Guests -->
+        <div class="search-popover popover-guests" id="popoverGuests" hidden>
+          <div class="guest-row">
+            <div>
+              <div class="guest-type">Adults</div>
+              <div class="guest-desc">Ages 13 or above</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-guest="adults" data-delta="-1" aria-label="Decrease adults">−</button>
+              <span class="step-count" id="countAdults">2</span>
+              <button type="button" class="step-btn" data-guest="adults" data-delta="1" aria-label="Increase adults">+</button>
+            </div>
+          </div>
+          <div class="guest-row">
+            <div>
+              <div class="guest-type">Children</div>
+              <div class="guest-desc">Ages 2 – 12</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-guest="children" data-delta="-1" aria-label="Decrease children">−</button>
+              <span class="step-count" id="countChildren">0</span>
+              <button type="button" class="step-btn" data-guest="children" data-delta="1" aria-label="Increase children">+</button>
+            </div>
+          </div>
+          <div class="guest-row">
+            <div>
+              <div class="guest-type">Infants</div>
+              <div class="guest-desc">Under 2</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-guest="infants" data-delta="-1" aria-label="Decrease infants">−</button>
+              <span class="step-count" id="countInfants">0</span>
+              <button type="button" class="step-btn" data-guest="infants" data-delta="1" aria-label="Increase infants">+</button>
+            </div>
+          </div>
+          <div class="guest-row">
+            <div>
+              <div class="guest-type">Pets</div>
+              <div class="guest-desc">Bringing a service animal?</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-guest="pets" data-delta="-1" aria-label="Decrease pets">−</button>
+              <span class="step-count" id="countPets">0</span>
+              <button type="button" class="step-btn" data-guest="pets" data-delta="1" aria-label="Increase pets">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Navigation Actions -->
+      <nav class="header-actions" aria-label="Account navigation">
+        <button type="button" class="nav-text-btn" id="openHostBtn">List your home</button>
+
+        <div class="dropdown-wrap">
+          <button type="button" class="icon-btn" id="currencyBtn" aria-label="Change currency" title="Currency">
+            <span id="currencyCodeLabel" class="currency-pill-text">MYR</span>
+          </button>
+          <div class="dropdown-menu" id="currencyMenu" hidden></div>
+        </div>
+
+        <button type="button" class="nav-icon-pill" id="openTripsBtn" aria-label="My Trips">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="17" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="pill-label">Trips</span>
+          <span class="badge-dot" id="tripsBadge" hidden>0</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button type="button" class="account-btn" id="accountMenuBtn" aria-label="Account menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <span class="avatar-circle">J</span>
+          </button>
+          <div class="dropdown-menu account-dropdown" id="accountMenu" hidden>
+            <button type="button" class="menu-item" id="menuTrips">
+              <span>My trips</span>
+              <span class="menu-meta" id="menuTripsCount">0</span>
+            </button>
+            <button type="button" class="menu-item" id="menuWishlists">
+              <span>Wishlists</span>
+              <span class="menu-meta" id="menuWishlistsCount">0</span>
+            </button>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item" id="menuHost">List your home on JulHomes</button>
+            <button type="button" class="menu-item" id="menuResetDemo">Reset demo data</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile Search Trigger -->
+    <div class="mobile-search-bar">
+      <button type="button" class="mobile-search-pill" id="mobileSearchTrigger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <div class="mobile-search-text">
+          <strong id="mobileSearchWhere">Where to?</strong>
+          <span id="mobileSearchMeta">Anywhere · Any days · Add guests</span>
+        </div>
+      </button>
+      <button type="button" class="mobile-filter-btn" id="mobileFilterBtn" aria-label="Filters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="7" y1="12" x2="17" y2="12" />
+          <line x1="10" y1="18" x2="14" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Category & Controls Bar -->
+  <div class="category-bar-wrap" id="categoryBarWrap">
+    <div class="category-bar-inner">
+      <div class="category-scroll-wrap">
+        <button type="button" class="cat-scroll-arrow left" id="catScrollLeft" aria-label="Scroll categories left" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
+        <div class="categories-strip" id="categoriesStrip" role="tablist" aria-label="Stay categories"></div>
+        <button type="button" class="cat-scroll-arrow right" id="catScrollRight" aria-label="Scroll categories right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6" /></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-controls">
+        <select id="sortSelect" class="sort-select" aria-label="Sort listings">
+          <option value="recommended">Recommended</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating-desc">Top rated</option>
+        </select>
+
+        <button type="button" class="toolbar-pill" id="openFiltersBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <circle cx="9" cy="7" r="2" fill="#FFFFFF" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+            <circle cx="15" cy="17" r="2" fill="#FFFFFF" />
+          </svg>
+          <span>Filters</span>
+          <span class="filter-count-badge" id="filterCountBadge" hidden>0</span>
+        </button>
+
+        <label class="total-toggle" for="showTotalToggle" title="Show total price for selected dates">
+          <span class="total-toggle-label">Display total</span>
+          <input type="checkbox" id="showTotalToggle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container" id="top">
+    <!-- Status & Active Filters Summary -->
+    <section class="results-summary" id="resultsSummary">
+      <div class="summary-left">
+        <h1 class="results-headline" id="resultsHeadline">Explore stays worldwide</h1>
+        <p class="results-subline" id="resultsSubline">12 curated homes · Flexible nightly stays</p>
+      </div>
+      <div class="active-chips" id="activeChips"></div>
+    </section>
+
+    <!-- Listings + Split Map Layout -->
+    <section class="catalog-layout" id="catalogLayout">
+      <div class="listings-grid" id="listingsGrid" aria-live="polite"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 22L24 9L40 22" />
+            <path d="M13 20V38H35V20" />
+            <circle cx="24" cy="28" r="3" />
+          </svg>
+        </div>
+        <h2>No exact matches found</h2>
+        <p>Try expanding your area, adjusting the number of guests, or clearing a few filters to see more JulHomes stays.</p>
+        <button type="button" class="btn-primary" id="resetAllFiltersBtn">Clear all filters</button>
+      </div>
+
+      <!-- Interactive Stylized Map Panel -->
+      <aside class="map-panel" id="mapPanel" hidden aria-label="Interactive stays map">
+        <div class="map-canvas" id="mapCanvas">
+          <div class="map-backdrop"></div>
+          <!-- Stylized World Geography SVG -->
+          <svg class="map-world-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="mapDots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#D6D0C8" />
+              </pattern>
+            </defs>
+            <rect width="1000" height="540" fill="url(#mapDots)" opacity="0.6" />
+            <!-- Latitude / Longitude subtle curves -->
+            <line x1="0" y1="270" x2="1000" y2="270" stroke="#DDD6CD" stroke-dasharray="4 6" stroke-width="1" />
+            <line x1="0" y1="150" x2="1000" y2="150" stroke="#E5DFD7" stroke-dasharray="3 6" stroke-width="1" />
+            <line x1="0" y1="390" x2="1000" y2="390" stroke="#E5DFD7" stroke-dasharray="3 6" stroke-width="1" />
+            <line x1="500" y1="0" x2="500" y2="540" stroke="#E5DFD7" stroke-dasharray="3 6" stroke-width="1" />
+            <!-- Stylized soft continents -->
+            <g fill="#EAE5DD" stroke="#DCD5CB" stroke-width="1.2">
+              <!-- Europe -->
+              <path d="M445 105 C470 88, 520 82, 560 95 L575 130 L550 158 L512 162 L495 182 L468 186 L448 168 L442 135 Z" />
+              <!-- UK -->
+              <path d="M430 112 C438 108, 444 120, 439 135 L427 133 Z" />
+              <!-- North Africa & Middle East -->
+              <path d="M448 205 L535 202 L585 225 L605 268 L560 285 L540 345 L495 365 L468 310 L442 260 Z" />
+              <!-- Asia & SE Asia -->
+              <path d="M562 96 C640 78, 760 88, 860 120 L895 170 L860 220 L815 245 L780 285 L745 270 L735 315 L702 318 L685 275 L645 258 L610 230 L572 195 Z" />
+              <!-- Japan -->
+              <path d="M845 172 C858 165, 868 182, 855 208 L840 202 Z" />
+              <!-- Maritime SE Asia / Indonesia -->
+              <path d="M720 330 L760 332 L780 348 L735 352 Z" />
+              <path d="M788 338 L830 340 L832 355 L792 352 Z" />
+              <path d="M748 315 L778 308 L785 326 L755 328 Z" />
+              <!-- Australia -->
+              <path d="M790 385 C835 375, 890 390, 902 428 L878 468 L818 465 L785 432 Z" />
+              <!-- Americas -->
+              <path d="M75 95 C140 78, 225 85, 280 125 L265 180 L235 205 L210 245 L180 250 L155 220 L125 190 L95 160 Z" />
+              <path d="M210 265 L265 280 L295 335 L268 415 L235 455 L210 400 L195 320 Z" />
+            </g>
+            <!-- Soft region labels -->
+            <g fill="#A8A095" font-size="11" font-weight="600" letter-spacing="0.14em" font-family="Plus Jakarta Sans, sans-serif">
+              <text x="488" y="142">EUROPE</text>
+              <text x="692" y="178">ASIA</text>
+              <text x="724" y="302">SE ASIA</text>
+              <text x="155" y="155">AMERICAS</text>
+              <text x="816" y="428">OCEANIA</text>
+            </g>
+          </svg>
+          <!-- Region Quick Focus -->
+          <div class="map-region-pills">
+            <button type="button" class="region-pill active" data-region="all">World</button>
+            <button type="button" class="region-pill" data-region="sea">Southeast Asia</button>
+            <button type="button" class="region-pill" data-region="malaysia">Malaysia</button>
+            <button type="button" class="region-pill" data-region="europe">Europe</button>
+          </div>
+          <!-- Dynamic Price Pins -->
+          <div class="map-pins-layer" id="mapPinsLayer"></div>
+          <!-- Floating Map Preview Card -->
+          <div class="map-preview-card" id="mapPreviewCard" hidden></div>
+          <!-- Map Watermark -->
+          <div class="map-caption">Interactive regional map · Click a price pin to preview</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Floating Toggle Map Button -->
+    <div class="floating-map-wrap">
+      <button type="button" class="floating-map-btn" id="toggleMapBtn">
+        <span id="toggleMapLabel">Show map</span>
+        <svg id="toggleMapIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+          <line x1="8" y1="2" x2="8" y2="18" />
+          <line x1="16" y1="6" x2="16" y2="22" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="brand">
+          <svg class="brand-mark small" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#E04F3E" />
+            <path d="M9 17.5L18 9.8L27 17.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 16.5V25.5C12 26.0523 12.4477 26.5 13 26.5H23C23.5523 26.5 24 26.0523 24 25.5V16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-name">JulHomes</span>
+        </div>
+        <p class="footer-tagline">Curated homes, villas, cabins, and city lofts — book for a night, a week, or a month in any neighborhood you love.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Explore</h4>
+        <button type="button" class="footer-link" data-footer-cat="Beachfront">Beachfront villas</button>
+        <button type="button" class="footer-link" data-footer-cat="Cabins">Mountain cabins</button>
+        <button type="button" class="footer-link" data-footer-cat="City Lofts">City lofts</button>
+        <button type="button" class="footer-link" data-footer-cat="Historic">Historic homes</button>
+      </div>
+      <div class="footer-links-col">
+        <h4>Guest Tools</h4>
+        <button type="button" class="footer-link" id="footerTripsLink">My trips</button>
+        <button type="button" class="footer-link" id="footerWishlistLink">Saved wishlists</button>
+        <button type="button" class="footer-link" id="footerFiltersLink">Search filters</button>
+      </div>
+      <div class="footer-links-col">
+        <h4>Hosting</h4>
+        <button type="button" class="footer-link" id="footerHostLink">List your home</button>
+        <p class="footer-note">Demo app — bookings, wishlists, reviews &amp; listings persist locally in your browser.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JulHomes · Crafted for effortless stays</span>
+      <span id="footerCurrencyInfo">Currency: MYR (RM)</span>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Property Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-sheet modal-detail">
+      <div class="modal-sticky-bar">
+        <button type="button" class="circle-icon-btn" id="closeDetailBtn" aria-label="Close property details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <div class="modal-sticky-actions">
+          <button type="button" class="ghost-action-btn" id="detailShareBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" /><polyline points="16 6 12 2 8 6" /><line x1="12" y1="2" x2="12" y2="15" /></svg>
+            <span>Share</span>
+          </button>
+          <button type="button" class="ghost-action-btn" id="detailSaveBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+            <span id="detailSaveLabel">Save</span>
+          </button>
+        </div>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Filters Modal -->
+  <div class="modal-backdrop" id="filtersModal" hidden role="dialog" aria-modal="true" aria-labelledby="filtersModalTitle">
+    <div class="modal-sheet modal-compact">
+      <div class="modal-head">
+        <button type="button" class="circle-icon-btn" id="closeFiltersBtn" aria-label="Close filters">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <h2 id="filtersModalTitle">Filters</h2>
+        <span style="width:36px"></span>
+      </div>
+      <div class="modal-scroll-content" id="filtersContent">
+        <!-- Mobile Quick Search Fields -->
+        <div class="filter-section mobile-only-search">
+          <h3>Where &amp; when</h3>
+          <div class="form-grid-2">
+            <label class="field-box full-span">
+              <span>Destination / Area</span>
+              <input type="text" id="mobileFilterWhere" placeholder="e.g., Langkawi, Bali, Lisbon" />
+            </label>
+            <label class="field-box">
+              <span>Check-in</span>
+              <input type="date" id="mobileFilterCheckIn" />
+            </label>
+            <label class="field-box">
+              <span>Check-out</span>
+              <input type="date" id="mobileFilterCheckOut" />
+            </label>
+          </div>
+        </div>
+        <!-- Price range -->
+        <div class="filter-section">
+          <h3>Price range <span class="filter-sub">Nightly prices before fees</span></h3>
+          <div class="price-histogram" id="priceHistogram"></div>
+          <div class="price-inputs-grid">
+            <label class="field-box">
+              <span>Minimum</span>
+              <div class="price-input-row">
+                <em class="curr-sym">RM</em>
+                <input type="number" id="filterMinPrice" min="0" step="20" />
+              </div>
+            </label>
+            <span class="range-dash">—</span>
+            <label class="field-box">
+              <span>Maximum</span>
+              <div class="price-input-row">
+                <em class="curr-sym">RM</em>
+                <input type="number" id="filterMaxPrice" min="0" step="20" />
+              </div>
+            </label>
+          </div>
+          <input type="range" id="filterMaxRange" class="range-slider" min="150" max="3500" step="50" />
+        </div>
+
+        <!-- Rooms & Beds -->
+        <div class="filter-section">
+          <h3>Rooms and beds</h3>
+          <div class="room-row">
+            <span>Bedrooms</span>
+            <div class="chip-group" data-room-filter="bedrooms">
+              <button type="button" class="sel-chip active" data-val="0">Any</button>
+              <button type="button" class="sel-chip" data-val="1">1+</button>
+              <button type="button" class="sel-chip" data-val="2">2+</button>
+              <button type="button" class="sel-chip" data-val="3">3+</button>
+              <button type="button" class="sel-chip" data-val="4">4+</button>
+            </div>
+          </div>
+          <div class="room-row">
+            <span>Beds</span>
+            <div class="chip-group" data-room-filter="beds">
+              <button type="button" class="sel-chip active" data-val="0">Any</button>
+              <button type="button" class="sel-chip" data-val="1">1+</button>
+              <button type="button" class="sel-chip" data-val="2">2+</button>
+              <button type="button" class="sel-chip" data-val="3">3+</button>
+              <button type="button" class="sel-chip" data-val="4">4+</button>
+            </div>
+          </div>
+          <div class="room-row">
+            <span>Bathrooms</span>
+            <div class="chip-group" data-room-filter="bathrooms">
+              <button type="button" class="sel-chip active" data-val="0">Any</button>
+              <button type="button" class="sel-chip" data-val="1">1+</button>
+              <button type="button" class="sel-chip" data-val="2">2+</button>
+              <button type="button" class="sel-chip" data-val="3">3+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="filter-section">
+          <h3>Amenities</h3>
+          <div class="amenities-filter-grid" id="amenitiesFilterGrid"></div>
+        </div>
+
+        <!-- Booking Options -->
+        <div class="filter-section">
+          <h3>Booking options</h3>
+          <label class="switch-row">
+            <div>
+              <strong>Instant Book</strong>
+              <span>Reserve immediately without waiting for host approval</span>
+            </div>
+            <input type="checkbox" id="filterInstantBook" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <label class="switch-row">
+            <div>
+              <strong>Superhost only</strong>
+              <span>Stay with experienced, top-rated hosts</span>
+            </div>
+            <input type="checkbox" id="filterSuperhost" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="link-btn" id="clearFiltersModalBtn">Clear all</button>
+        <button type="button" class="btn-primary" id="applyFiltersBtn">Show stays</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout / Reservation Modal -->
+  <div class="modal-backdrop" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-sheet modal-wide">
+      <div class="modal-head">
+        <button type="button" class="circle-icon-btn" id="closeCheckoutBtn" aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
+        <h2 id="checkoutModalTitle">Confirm and pay</h2>
+        <span style="width:36px"></span>
+      </div>
+      <div class="modal-scroll-content checkout-body" id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- My Trips Modal -->
+  <div class="modal-backdrop" id="tripsModal" hidden role="dialog" aria-modal="true" aria-labelledby="tripsModalTitle">
+    <div class="modal-sheet modal-wide">
+      <div class="modal-head">
+        <button type="button" class="circle-icon-btn" id="closeTripsBtn" aria-label="Close trips">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <h2 id="tripsModalTitle">My trips</h2>
+        <span style="width:36px"></span>
+      </div>
+      <div class="modal-scroll-content" id="tripsBody"></div>
+    </div>
+  </div>
+
+  <!-- Wishlists Modal -->
+  <div class="modal-backdrop" id="wishlistsModal" hidden role="dialog" aria-modal="true" aria-labelledby="wishlistsModalTitle">
+    <div class="modal-sheet modal-wide">
+      <div class="modal-head">
+        <button type="button" class="circle-icon-btn" id="closeWishlistsBtn" aria-label="Close wishlists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <h2 id="wishlistsModalTitle">Wishlists</h2>
+        <span style="width:36px"></span>
+      </div>
+      <div class="modal-scroll-content" id="wishlistsBody"></div>
+    </div>
+  </div>
+
+  <!-- Host Your Home Modal -->
+  <div class="modal-backdrop" id="hostModal" hidden role="dialog" aria-modal="true" aria-labelledby="hostModalTitle">
+    <div class="modal-sheet modal-compact">
+      <div class="modal-head">
+        <button type="button" class="circle-icon-btn" id="closeHostBtn" aria-label="Close host form">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <h2 id="hostModalTitle">List your home on JulHomes</h2>
+        <span style="width:36px"></span>
+      </div>
+      <form class="modal-scroll-content host-form" id="hostForm">
+        <div class="form-grid-2">
+          <label class="field-box full-span">
+            <span>Property title</span>
+            <input type="text" id="hostTitle" required placeholder="e.g., Sunny Courtyard Villa near the Beach" />
+          </label>
+          <label class="field-box">
+            <span>City / Area</span>
+            <input type="text" id="hostCity" required placeholder="e.g., Johor Bahru" />
+          </label>
+          <label class="field-box">
+            <span>Country</span>
+            <input type="text" id="hostCountry" required placeholder="e.g., Malaysia" />
+          </label>
+          <label class="field-box">
+            <span>Category</span>
+            <select id="hostCategory">
+              <option value="Villas">Villas</option>
+              <option value="Beachfront">Beachfront</option>
+              <option value="City Lofts">City Lofts</option>
+              <option value="Cabins">Cabins</option>
+              <option value="Pools">Pools</option>
+              <option value="Tropical">Tropical</option>
+              <option value="Historic">Historic</option>
+              <option value="Countryside">Countryside</option>
+              <option value="Lakefront">Lakefront</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Tiny Homes">Tiny Homes</option>
+            </select>
+          </label>
+          <label class="field-box">
+            <span>Price per night (MYR)</span>
+            <input type="number" id="hostPrice" required min="50" max="20000" value="420" />
+          </label>
+          <label class="field-box">
+            <span>Max guests</span>
+            <input type="number" id="hostGuests" required min="1" max="20" value="4" />
+          </label>
+          <label class="field-box">
+            <span>Bedrooms</span>
+            <input type="number" id="hostBedrooms" required min="1" max="12" value="2" />
+          </label>
+          <label class="field-box">
+            <span>Beds</span>
+            <input type="number" id="hostBeds" required min="1" max="16" value="2" />
+          </label>
+          <label class="field-box">
+            <span>Bathrooms</span>
+            <input type="number" id="hostBathrooms" required min="1" max="12" value="2" />
+          </label>
+          <label class="field-box full-span">
+            <span>Host name</span>
+            <input type="text" id="hostName" required placeholder="Your name" value="Aizul &amp; Co." />
+          </label>
+          <label class="field-box full-span">
+            <span>About this place</span>
+            <textarea id="hostDesc" rows="3" required placeholder="Describe the space, view, and neighborhood highlights..."></textarea>
+          </label>
+        </div>
+
+        <div class="host-section">
+          <span class="host-label">Highlight amenities</span>
+          <div class="amenities-filter-grid" id="hostAmenitiesGrid"></div>
+        </div>
+
+        <div class="host-section">
+          <span class="host-label">Cover photo (upload yours or pick a style preset)</span>
+          <input type="file" id="hostPhotoUpload" accept="image/*" class="file-input" />
+          <div class="preset-photo-grid" id="hostPhotoPresets"></div>
+        </div>
+
+        <div class="modal-foot-inline">
+          <button type="button" class="btn-secondary" id="cancelHostBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Publish listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo gallery viewer">
+    <div class="lightbox-top">
+      <button type="button" class="lightbox-close" id="closeLightboxBtn">✕ Close</button>
+      <span class="lightbox-counter" id="lightboxCounter">1 / 4</span>
+      <span style="width:76px"></span>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <img id="lightboxImg" src="" alt="Stay photo" />
+      <button type="button" class="lightbox-arrow next" id="lightboxNext" aria-label="Next photo">›</button>
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
