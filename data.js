@@ -35,13 +35,13 @@ const JUL_AMENITIES = [
 ];
 
 const JUL_PRESET_PHOTOS = [
-  { src: 'assets/langkawi-villa.jpg', label: 'Oceanfront Villa' },
-  { src: 'assets/penang-heritage.jpg', label: 'Heritage Courtyard' },
-  { src: 'assets/bali-bamboo.jpg', label: 'Bamboo Retreat' },
-  { src: 'assets/alps-cabin.jpg', label: 'Alpine A-Frame' },
-  { src: 'assets/phuket-villa.jpg', label: 'Sunset Cliff Villa' },
-  { src: 'assets/lisbon-loft.jpg', label: 'Terracotta Loft' },
-  { src: 'assets/cameron-cottage.jpg', label: 'Highlands Cottage' }
+  { src: 'langkawi-villa.jpg', label: 'Oceanfront Villa' },
+  { src: 'penang-heritage.jpg', label: 'Heritage Courtyard' },
+  { src: 'bali-bamboo.jpg', label: 'Bamboo Retreat' },
+  { src: 'alps-cabin.jpg', label: 'Alpine A-Frame' },
+  { src: 'phuket-villa.jpg', label: 'Sunset Cliff Villa' },
+  { src: 'lisbon-loft.jpg', label: 'Terracotta Loft' },
+  { src: 'cameron-cottage.jpg', label: 'Highlands Cottage' }
 ];
 
 const JUL_REGION_VIEWS = {
